@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b5d">
+<title>SchoolCare – Peduli Sekolah Bersama</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#173247;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#123b5d,#1976a8);color:white;padding:22px 16px}
+.wrap{max-width:950px;margin:auto;padding:0 14px}.brand{display:flex;gap:12px;align-items:center}.logo{font-size:30px;background:#ffffff25;padding:10px;border-radius:12px}
+h1{font-size:25px;margin:0}header p{margin:6px 0 0;color:#e3f3ff}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0}
+nav button{white-space:nowrap;background:white;color:#123b5d;border:1px solid #d6e2e9}
+button{border:0;border-radius:9px;padding:11px 14px;background:#176b9b;color:white;font-weight:bold;cursor:pointer;font-size:14px}
+button:active{transform:scale(.98)}nav button.active{background:#123b5d;color:white}
+main{padding:8px 0 30px}.page{display:none}.page.active{display:block}
+.card{background:white;border:1px solid #dce7ed;border-radius:14px;padding:17px;margin:0 0 13px;box-shadow:0 3px 12px #123b5d0a}
+h2{font-size:19px;color:#123b5d;margin:0 0 13px}h3{font-size:16px;margin:0 0 8px}
+label{display:block;font-weight:bold;font-size:13px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd9e1;border-radius:8px;font:inherit;background:#fff;color:#173247}
+textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#eaf5fb;border-radius:10px;padding:13px}.stat b{display:block;font-size:24px;color:#123b5d}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.secondary{background:#e8f1f6;color:#123b5d}.danger{background:#a83a3a}
+.note{padding:12px;background:#fff8e9;border:1px solid #f0d9a8;border-radius:9px;font-size:13px;line-height:1.5}
+.muted,small{color:#657987}.item{border:1px solid #dce7ed;border-radius:10px;padding:12px;margin-top:10px}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf2f7;color:#24536e;font-size:12px;font-weight:bold}
+.pill.progress{background:#fff0d8;color:#87520d}.pill.done{background:#e1f4e9;color:#126443}
+footer{text-align:center;color:#657987;font-size:12px;padding:18px}.hidden{display:none!important}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><div class="logo">🏫</div><div><h1>SchoolCare</h1><p>Peduli Sekolah Bersama</p></div></div></div></header>
+<div class="wrap">
+<nav aria-label="Navigasi utama">
+<button type="button" class="active" onclick="showPage('home',this)">Beranda</button>
+<button type="button" onclick="showPage('register',this)">Registrasi</button>
+<button type="button" onclick="showPage('report',this)">Buat Laporan</button>
+<button type="button" onclick="showPage('list',this)">Daftar Laporan</button>
+<button type="button" onclick="showPage('ideas',this)">Saran & Aspirasi</button>
+<button type="button" onclick="showPage('announcements',this)">Pengumuman</button>
+<button type="button" onclick="showPage('developer',this)">Developer</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="card"><h2>Selamat datang di SchoolCare 👋</h2><p>Laporkan kerusakan fasilitas, pantau tindak lanjut, dan sampaikan ide untuk membuat lingkungan sekolah lebih baik.</p>
+<div class="stats"><div class="stat"><b id="total">0</b>Total laporan</div><div class="stat"><b id="pending">0</b>Belum selesai</div><div class="stat"><b id="completed">0</b>Selesai</div></div></div>
+<div class="card"><h2>Cara menggunakan</h2><ol><li>Registrasi dengan nama samaran, NISN, dan pilih mode.</li><li>Pilih Buat Laporan untuk mengirim masalah.</li><li>Pantau status di Daftar Laporan.</li><li>Unduh data sebagai dokumen atau simpan sebagai PDF.</li></ol><div class="actions"><button type="button" onclick="showPage('register')">Mulai Registrasi</button><button type="button" class="secondary" onclick="showPage('report')">Buat Laporan</button></div></div>
+<div class="note"><b>Penyimpanan prototype:</b> Data tersimpan pada browser/perangkat ini. Data belum otomatis tersinkron dengan perangkat orang lain. Gunakan NISN contoh saat uji coba.</div>
+</section>
+
+<section id="register" class="page">
+<div class="card"><h2>Registrasi Pengguna</h2>
+<form id="registerForm">
+<label>Nama samaran</label><input id="alias" maxlength="40" required placeholder="Contoh: SiswaPeduli01">
+<label>NISN</label><input id="nisn" inputmode="numeric" maxlength="20" required placeholder="Gunakan angka contoh untuk demo">
+<label>Pilih mode</label><select id="mode"><option>Pelajar</option><option>Developer</option></select>
+<div class="note" style="margin-top:12px">NISN adalah data pribadi. Untuk demo, jangan gunakan NISN asli.</div>
+<div class="actions"><button type="submit">Simpan Registrasi</button></div>
+</form><p id="profile" class="muted"></p></div></section>
+
+<section id="report" class="page">
+<div class="card"><h2>📢 Buat Laporan Kerusakan</h2>
+<form id="reportForm">
+<label>Judul laporan</label><input id="title" required placeholder="Contoh: Lampu kelas mati">
+<div class="grid"><div><label>Kategori</label><select id="category"><option>Kerusakan fasilitas</option><option>Kebersihan</option><option>Keamanan</option><option>Lainnya</option></select></div>
+<div><label>Lokasi</label><select id="location"><option>Kelas</option><option>Toilet</option><option>Kantin</option><option>Lapangan</option><option>Perpustakaan</option><option>Laboratorium</option><option>Lainnya</option></select></div></div>
+<label>Detail masalah</label><textarea id="detail" required placeholder="Jelaskan masalah yang ditemukan..."></textarea>
+<label>Foto bukti (opsional)</label><input id="photo" type="file" accept="image/*"><small>Ukuran foto maksimal 700 KB.</small>
+<div class="actions"><button type="submit">Kirim Laporan</button></div>
+</form></div></section>
+
+<section id="list" class="page"><div class="card"><h2>🔄 Daftar Laporan</h2><p class="muted">Laporan yang tersimpan pada perangkat ini.</p><div id="reports"></div>
+<div class="actions"><button type="button" class="secondary" onclick="downloadJSON()">Unduh Dokumen (.json)</button><button type="button" class="secondary" onclick="savePDF()">Simpan PDF</button></div></div></section>
+
+<section id="ideas" class="page"><div class="card"><h2>💡 Saran dan Aspirasi</h2>
+<form id="ideaForm"><label>Topik saran</label><input id="ideaTitle" required placeholder="Contoh: Penambahan tempat sampah"><label>Isi saran</label><textarea id="ideaDetail" required placeholder="Tuliskan saran dengan sopan..."></textarea><div class="actions"><button type="submit">Kirim Saran</button></div></form>
+<hr><div id="ideasList"></div></div></section>
+
+<section id="announcements" class="page"><div class="card"><h2>📢 Pengumuman Sekolah</h2><p class="muted">Belum ada pengumuman. Pengumuman resmi dapat ditambahkan oleh pengelola setelah website dihubungkan ke server sekolah.</p></div></section>
+
+<section id="developer" class="page"><div class="card"><h2>🛠️ Mode Developer</h2><p class="muted">Gunakan kode demo untuk mengubah status laporan pada perangkat ini.</p>
+<label>Kode akses demo</label><input id="devCode" type="password" placeholder="Kode demo">
+<div class="actions"><button type="button" onclick="unlockDeveloper()">Masuk Developer</button><button type="button" class="secondary" onclick="lockDeveloper()">Keluar</button></div><p id="devStatus" class="muted"></p><div id="manageReports"></div>
+<hr><h3>Cadangkan data</h3><div class="actions"><button type="button" class="secondary" onclick="downloadJSON()">Unduh Dokumen</button><button type="button" class="secondary" onclick="savePDF()">Simpan PDF</button><button type="button" class="danger" onclick="deleteLocalData()">Hapus Data Lokal</button></div>
+</div></section>
+</main>
+<footer>SchoolCare · Prototype untuk proyek sekolah</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var reports = read("sc_reports", []);
+var ideas = read("sc_ideas", []);
+var user = read("sc_user", null);
+var devOpen = false;
+function byId(id){return document.getElementById(id);}
+function read(key, fallback){try{var value=localStorage.getItem(key);return value?JSON.parse(value):fallback;}catch(e){return fallback;}}
+function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(e){alert("Penyimpanan browser penuh atau tidak tersedia.");}}
+function safe(value){return String(value==null?"":value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+window.showPage=function(id,button){
+ var pages=document.querySelectorAll(".page");
+ for(var i=0;i<pages.length;i++){pages[i].classList.remove("active");}
+ var target=byId(id);if(target)target.classList.add("active");
+ var nav=document.querySelectorAll("nav button");
+ for(var j=0;j<nav.length;j++){nav[j].classList.remove("active");}
+ if(button)button.classList.add("active");
+ render();
+ window.scrollTo(0,0);
+};
+byId("registerForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ user={alias:byId("alias").value.trim(),nisn:byId("nisn").value.trim(),mode:byId("mode").value};
+ write("sc_user",user);byId("profile").textContent="Terdaftar sebagai "+user.alias+" · Mode "+user.mode;
+ alert("Registrasi berhasil disimpan di perangkat ini.");
+});
+if(user){byId("alias").value=user.alias||"";byId("nisn").value=user.nisn||"";byId("mode").value=user.mode||"Pelajar";byId("profile").textContent="Terdaftar sebagai "+user.alias+" · Mode "+user.mode;}
+byId("reportForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var file=byId("photo").files[0];
+ function add(photoData){
+  reports.unshift({id:Date.now(),title:byId("title").value.trim(),category:byId("category").value,location:byId("location").value,detail:byId("detail").value.trim(),photo:photoData||"",by:user?user.alias:"Pengguna",status:"Dilaporkan",date:new Date().toLocaleString("id-ID")});
+  write("sc_reports",reports);byId("reportForm").reset();alert("Laporan berhasil dikirim.");render();showPage("list");
+ }
+ if(file){if(file.size>700000){alert("Foto terlalu besar. Pilih foto di bawah 700 KB.");return;}var reader=new FileReader();reader.onload=function(){add(reader.result);};reader.onerror=function(){alert("Foto gagal dibaca. Coba pilih ulang.");};reader.readAsDataURL(file);}else{add("");}
+});
+byId("ideaForm").addEventListener("submit",function(e){
+ e.preventDefault();ideas.unshift({title:byId("ideaTitle").value.trim(),detail:byId("ideaDetail").value.trim(),by:user?user.alias:"Pengguna",date:new Date().toLocaleString("id-ID")});
+ write("sc_ideas",ideas);byId("ideaForm").reset();alert("Saran berhasil dikirim.");render();
+});
+window.unlockDeveloper=function(){if(byId("devCode").value==="SC-ADMIN"){devOpen=true;byId("devStatus").textContent="Mode developer demo aktif.";render();}else{byId("devStatus").textContent="Kode salah. Coba kode demo yang ada di petunjuk.";}}
+window.lockDeveloper=function(){devOpen=false;byId("devCode").value="";byId("devStatus").textContent="Mode developer dikunci.";render();}
+window.changeStatus=function(id,value){if(!devOpen){alert("Masuk ke Mode Developer terlebih dahulu.");return;}for(var i=0;i<reports.length;i++){if(reports[i].id===id)reports[i].status=value;}write("sc_reports",reports);render();}
+function render(){
+ byId("total").textContent=reports.length;
+ byId("pending").textContent=reports.filter(function(r){return r.status!=="Selesai";}).length;
+ byId("completed").textContent=reports.filter(function(r){return r.status==="Selesai";}).length;
+ var out="";
+ if(!reports.length){out='<p class="muted">Belum ada laporan.</p>';}
+ reports.forEach(function(r){out+='<div class="item"><h3>'+safe(r.title)+'</h3><span class="pill '+(r.status==="Selesai"?"done":r.status==="Diproses"?"progress":"")+'">'+safe(r.status)+'</span><p>'+safe(r.category)+' · '+safe(r.location)+' · '+safe(r.date)+'</p><p>'+safe(r.detail)+'</p><small>Pelapor: '+safe(r.by)+'</small>'+(r.photo?'<p><img src="'+r.photo+'" alt="Foto bukti" style="max-width:180px;border-radius:8px"></p>':'')+'</div>';});
+ byId("reports").innerHTML=out;
+ var ideasOut="";if(!ideas.length)ideasOut='<p class="muted">Belum ada saran.</p>';
+ ideas.forEach(function(a){ideasOut+='<div class="item"><b>'+safe(a.title)+'</b><p>'+safe(a.detail)+'</p><small>'+safe(a.by)+' · '+safe(a.date)+'</small></div>';});
+ byId("ideasList").innerHTML=ideasOut;
+ var adminOut="";
+ if(devOpen){reports.forEach(function(r){adminOut+='<div class="item"><b>'+safe(r.title)+'</b><p>'+safe(r.location)+' · '+safe(r.status)+'</p><label>Ubah status</label><select onchange="changeStatus('+r.id+',this.value)"><option '+(r.status==="Dilaporkan"?"selected":"")+' value="Dilaporkan">Dilaporkan</option><option '+(r.status==="Diproses"?"selected":"")+' value="Diproses">Diproses</option><option '+(r.status==="Selesai"?"selected":"")+' value="Selesai">Selesai</option></select></div>';});if(!reports.length)adminOut='<p class="muted">Belum ada laporan untuk dikelola.</p>';}
+ else{adminOut='<p class="muted">Masuk developer untuk mengelola laporan.</p>';}
+ byId("manageReports").innerHTML=adminOut;
+}
+window.downloadJSON=function(){
+ var data={application:"SchoolCare",exportedAt:new Date().toISOString(),user:user,reports:reports,ideas:ideas};
+ var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="SchoolCare-data.json";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1000);
+};
+window.savePDF=function(){
+ var html='<html><head><meta charset="utf-8"><title>SchoolCare - Data</title><style>body{font:12px Arial;padding:20px}h1{color:#123b5d}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:7px;text-align:left;vertical-align:top}th{background:#eaf5fb}</style></head><body><h1>SchoolCare – Rekap Data</h1><p>Dicetak: '+safe(new Date().toLocaleString("id-ID"))+'</p><h2>Laporan</h2><table><tr><th>Judul</th><th>Lokasi</th><th>Detail</th><th>Status</th><th>Tanggal</th></tr>';
+ if(!reports.length)html+='<tr><td colspan="5">Belum ada laporan</td></tr>';
+ reports.forEach(function(r){html+='<tr><td>'+safe(r.title)+'</td><td>'+safe(r.location)+'</td><td>'+safe(r.detail)+'</td><td>'+safe(r.status)+'</td><td>'+safe(r.date)+'</td></tr>';});
+ html+='</table><h2>Saran dan Aspirasi</h2>';
+ if(!ideas.length)html+='<p>Belum ada saran.</p>';
+ ideas.forEach(function(a){html+='<p><b>'+safe(a.title)+'</b><br>'+safe(a.detail)+'</p>';});
+ html+='</body></html>';
+ var w=window.open("","_blank");if(!w){alert("Browser memblokir jendela cetak. Izinkan pop-up, lalu coba lagi.");return;}
+ w.document.open();w.document.write(html);w.document.close();
+ setTimeout(function(){w.focus();w.print();},500);
+};
+window.deleteLocalData=function(){if(!devOpen){alert("Masuk developer terlebih dahulu.");return;}if(confirm("Hapus semua laporan dan saran dari perangkat ini?")){reports=[];ideas=[];write("sc_reports",reports);write("sc_ideas",ideas);render();alert("Data lokal dihapus.");}};
+render();
+})();
+</script>
+</body>
+</html>
